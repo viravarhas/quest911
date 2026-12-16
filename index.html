@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>НВК «ШЕЛ» • Новорічна ялинка безпеки та колядок</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="snow-layer" aria-hidden="true"></div>
+
+<header>
+  <div class="nav-wrap">
+    <div class="brand">
+      <span class="brand-icon">🎄</span>
+      <div>
+        <div class="school-badge">🏫 НВК «ШЕЛ»</div>
+        <h1>Новорічна ялинка кібербезпеки та колядок</h1>
+        <p>Інтерактивний квест: 12 кульок безпеки, українські колядки та дошка привітань</p>
+      </div>
+    </div>
+
+    <div class="header-right">
+      <div class="student-pill hidden" id="student-pill">
+        <span id="student-pill-text">👤 Учень</span>
+        <button type="button" class="pill-edit-btn" id="btn-change-student" title="Змінити дані учня">✏️</button>
+      </div>
+
+      <nav class="nav-tabs">
+        <button type="button" class="tab-btn active" id="nav-tree">🎄 Ялинка (12 кульок)</button>
+        <button type="button" class="tab-btn" id="nav-gallery">🖼️ Стіна привітань <span class="badge-count" id="gallery-badge">0</span></button>
+      </nav>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- СТОРІНКА 1: ЯЛИНКА З 12 КУЛЬКАМИ -->
+  <section id="page-tree" class="page-view active">
+    <div class="stats-bar">
+      <div class="stat-card">
+        <div>
+          <div class="stat-label">Засвічено кульок</div>
+          <div class="stat-val"><span id="stat-balls">0</span> / 12</div>
+        </div>
+        <span class="stat-emoji">🔮</span>
+      </div>
+      <div class="stat-card">
+        <div>
+          <div class="stat-label">Бали за безпеку</div>
+          <div class="stat-val" id="stat-safety">0</div>
+        </div>
+        <span class="stat-emoji">🛡️</span>
+      </div>
+      <div class="stat-card">
+        <div>
+          <div class="stat-label">Бонусні бали (колядки)</div>
+          <div class="stat-val" id="stat-carols">0</div>
+        </div>
+        <span class="stat-emoji">🎶</span>
+      </div>
+      <div class="stat-card">
+        <div>
+          <div class="stat-label">Листівок на стіні</div>
+          <div class="stat-val" id="stat-cards">0</div>
+        </div>
+        <span class="stat-emoji">🖼️</span>
+      </div>
+    </div>
+
+    <!-- Банер результатів після завершення всіх 12 кульок -->
+    <div class="quest-finish-banner hidden" id="quest-finish-banner">
+      <div class="finish-banner-info">
+        <h3>🏆 Квест повністю пройдено! Усі 12 кульок засвічено!</h3>
+        <p id="finish-banner-summary">Твій результат збережено. Ти можеш будь-коли переглянути підсумковий сертифікат результатів або Стіну привітань.</p>
+      </div>
+      <div class="btn-row">
+        <button type="button" class="btn btn-gold" id="btn-open-results-banner">🏅 Показати мої результати</button>
+        <button type="button" class="btn btn-outline" id="btn-banner-gallery">🖼️ Стіна привітань</button>
+      </div>
+    </div>
+
+    <div class="tree-single-wrap">
+      <div class="panel-card">
+        <div class="tree-header-row">
+          <div>
+            <h2 class="panel-title">✨ Натисни на кульки на ялинці по черзі або у зручному порядку</h2>
+            <p class="panel-desc">
+              Спочатку засвіти всі <strong>11 кульок безпеки та колядок</strong>. Щойно всі 11 кульок будуть відкриті, розблокується фінальна <strong>кулька №12 🔒/🎨</strong> для створення або завантаження новорічної листівки та завершення квесту!
+            </p>
+          </div>
+          <button type="button" class="btn btn-outline btn-xs" id="btn-reset-progress">🔄 Скинути прогрес</button>
+        </div>
+
+        <div class="tree-stage" id="tree-stage">
+          <svg class="tree-svg" viewBox="0 0 500 600" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="treeGrad1" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#43a047"/>
+                <stop offset="100%" stop-color="#1b5e20"/>
+              </linearGradient>
+              <linearGradient id="treeGrad2" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#388e3c"/>
+                <stop offset="100%" stop-color="#144a18"/>
+              </linearGradient>
+              <radialGradient id="starGlow" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#fff9c4"/>
+                <stop offset="60%" stop-color="#ffd54f"/>
+                <stop offset="100%" stop-color="#ff8f00"/>
+              </radialGradient>
+            </defs>
+
+            <rect x="220" y="515" width="60" height="65" rx="8" fill="#5d4037"/>
+            <rect x="232" y="515" width="16" height="65" fill="#6d4c41"/>
+
+            <polygon points="250,245 65,525 435,525" fill="url(#treeGrad2)"/>
+            <polygon points="250,155 95,395 405,395" fill="url(#treeGrad1)"/>
+            <polygon points="250,75 135,265 365,265" fill="url(#treeGrad2)"/>
+
+            <path d="M 155 235 Q 250 275 345 235" stroke="#ffd54f" stroke-width="4" stroke-dasharray="8 8" fill="none" opacity="0.8"/>
+            <path d="M 118 360 Q 250 415 382 360" stroke="#81d4fa" stroke-width="4" stroke-dasharray="8 8" fill="none" opacity="0.8"/>
+            <path d="M 88 490 Q 250 550 412 490" stroke="#ffd54f" stroke-width="4" stroke-dasharray="8 8" fill="none" opacity="0.85"/>
+
+            <polygon points="250,18 263,50 298,53 271,75 280,108 250,90 220,108 229,75 202,53 237,50" fill="url(#starGlow)"/>
+          </svg>
+        </div>
+
+        <div class="legend-row">
+          <span class="legend-item"><span class="dot dot-red"></span> Сценарії вербування</span>
+          <span class="legend-item"><span class="dot dot-gold"></span> Тривожні сигнали</span>
+          <span class="legend-item"><span class="dot dot-blue"></span> Алгоритм дій</span>
+          <span class="legend-item"><span class="dot dot-art"></span> №12 Фінал (відкривається після 1–11)</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- СТОРІНКА 2: СТІНА НОВОРІЧНИХ ПРИВІТАНЬ -->
+  <section id="page-gallery" class="page-view">
+    <div class="panel-card">
+      <div class="gallery-header">
+        <div>
+          <h2 class="panel-title gallery-main-title">🖼️ Стіна новорічних привітань учнів НВК «ШЕЛ»</h2>
+          <p class="panel-desc no-mb">
+            Натисни на будь-яку листівку, щоб відкрити її у великому розмірі та прочитати привітання детальніше.
+          </p>
+        </div>
+        <div class="btn-row">
+          <button type="button" class="btn btn-gold" id="btn-add-from-gallery">➕ Створити / завантажити листівку</button>
+          <button type="button" class="btn btn-outline" id="btn-back-tree">🎄 Повернутися до ялинки</button>
+        </div>
+      </div>
+
+      <div class="gallery-grid" id="gallery-grid"></div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  НВК «ШЕЛ» • Інтерактивний освітній вебзастосунок • Безпечні свята онлайн
+</footer>
+
+<!-- МОДАЛЬНЕ ВІКНО РЕЄСТРАЦІЇ УЧНЯ -->
+<div class="modal-backdrop" id="reg-modal">
+  <div class="modal-box reg-modal-box">
+    <div class="reg-header">
+      <div class="school-badge">🏫 НВК «ШЕЛ»</div>
+      <h2>🎄 Реєстрація учасника квесту</h2>
+      <p>Вкажи свій клас, прізвище та ім'я, щоб розпочати новорічний квест із кібербезпеки та колядок.</p>
+    </div>
+
+    <form id="reg-form" class="reg-form">
+      <div class="field-group">
+        <label for="reg-class">Клас *</label>
+        <input type="text" id="reg-class" placeholder="Наприклад: 8-А" maxlength="15" required>
+      </div>
+
+      <div class="field-group">
+        <label for="reg-fullname">Прізвище та Ім'я *</label>
+        <input type="text" id="reg-fullname" placeholder="Наприклад: Коваленко Олена" maxlength="50" required>
+      </div>
+
+      <div class="reg-error hidden" id="reg-error">Будь ласка, впиши свій клас, прізвище та ім'я.</div>
+
+      <button type="submit" class="btn btn-gold btn-full">🚀 Розпочати квест</button>
+    </form>
+  </div>
+</div>
+
+<!-- МОДАЛЬНЕ ВІКНО ЗАПИТАННЯ ТА ЛИСТІВКИ -->
+<div class="modal-backdrop" id="quest-modal">
+  <div class="modal-box">
+    <div class="modal-top">
+      <span class="topic-tag" id="modal-tag">Кулька №1</span>
+      <button type="button" class="close-x" id="modal-close" aria-label="Закрити">✕</button>
+    </div>
+
+    <div id="standard-ball-content">
+      <h3 class="modal-question" id="modal-q-text">Текст питання</h3>
+      <div class="options-wrap" id="modal-options"></div>
+      <div class="feedback-panel" id="modal-feedback"></div>
+
+      <div class="carol-bonus-panel" id="carol-bonus-section">
+        <span class="carol-badge">🎶 Другорядне питання по колядках (+1 бонусний бал)</span>
+        <h4 class="modal-question carol-sub-q" id="carol-q-text">Питання з колядки</h4>
+        <div class="options-wrap" id="carol-options"></div>
+        <div class="feedback-panel" id="carol-feedback"></div>
+      </div>
+
+      <div class="modal-footer-right">
+        <button type="button" class="btn hidden" id="modal-done-btn">Продовжити до ялинки 🎄</button>
+      </div>
+    </div>
+
+    <div id="greeting-ball-content" class="hidden">
+      <h3 class="modal-question">🎨 Фінальна кулька №12: Створи новорічну листівку та завершуй квест!</h3>
+      <p class="panel-desc">
+        Усі 11 кульок безпеки пройдено! Тепер <strong>згенеруй власну картинку-привітання</strong> або <strong>завантаж готове зображення</strong>. Після натискання кнопки листівка з'явиться на «Стіні привітань», а тобі відкриється підсумковий результат квесту!
+      </p>
+
+      <div class="greeting-studio">
+        <div class="studio-grid">
+          <div>
+            <div class="field-group">
+              <label for="inp-author">Автор листівки (Прізвище, Ім'я, клас):</label>
+              <input type="text" id="inp-author" placeholder="Наприклад: Коваленко Олена, 8-А" maxlength="50">
+            </div>
+
+            <div class="field-group">
+              <label for="inp-wish">Текст новорічного привітання:</label>
+              <textarea id="inp-wish" rows="3" maxlength="120" placeholder="З Новим роком та Різдвом! Миру, безпеки та здійснення мрій!">З Новим роком та Різдвом! Миру, безпеки та світлих свят!</textarea>
+            </div>
+
+            <div class="field-group">
+              <label for="inp-theme">Оформлення згенерованої листівки:</label>
+              <select id="inp-theme">
+                <option value="night">❄️ Зимова ніч і золота ялинка</option>
+                <option value="red">🎅 Святковий червоно-золотий</option>
+                <option value="emerald">🎄 Смарагдовий ліс і снігопад</option>
+                <option value="ukraine">🇺🇦 Синьо-жовте Різдво миру</option>
+              </select>
+            </div>
+
+            <div class="upload-divider">— АБО завантаж готову картинку з пристрою —</div>
+
+            <div class="field-group">
+              <label for="inp-file">Завантажити файл картинки (PNG, JPG, WEBP):</label>
+              <input type="file" id="inp-file" accept="image/*" class="file-input">
+            </div>
+          </div>
+
+          <div class="canvas-preview-wrap">
+            <span class="preview-label">Попередній перегляд листівки:</span>
+            <canvas id="greeting-canvas" width="480" height="360"></canvas>
+            <button type="button" class="btn btn-outline btn-xs" id="btn-redraw-canvas">✨ Оновити генерацію</button>
+          </div>
+        </div>
+
+        <div class="modal-footer-right">
+          <button type="button" class="btn btn-gold" id="btn-publish-greeting">🚀 Завантажити листівку і завершити квест</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- МОДАЛЬНЕ ВІКНО ПІДСУМКОВИХ РЕЗУЛЬТАТІВ КВЕСТУ -->
+<div class="modal-backdrop" id="results-modal">
+  <div class="modal-box results-modal-box">
+    <div class="modal-top">
+      <span class="topic-tag">🏫 НВК «ШЕЛ» • Підсумок квесту</span>
+      <button type="button" class="close-x" id="results-close" aria-label="Закрити">✕</button>
+    </div>
+
+    <div class="results-hero">
+      <div class="trophy-icon">🏆</div>
+      <h2>Вітаємо! Квест остаточно завершено!</h2>
+      <p class="results-student-line" id="res-student-line">Учасник: Учень</p>
+      <div class="results-rank-badge" id="res-rank-badge">🏅 Експерт кібербезпеки та знавець колядок</div>
+    </div>
+
+    <div class="results-grid">
+      <div class="res-item">
+        <span class="res-item-label">🔮 Засвічено кульок</span>
+        <strong class="res-item-val" id="res-balls">12 / 12</strong>
+      </div>
+      <div class="res-item">
+        <span class="res-item-label">🛡️ Бали за безпеку</span>
+        <strong class="res-item-val" id="res-safety">0 / 125</strong>
+      </div>
+      <div class="res-item">
+        <span class="res-item-label">🎶 Бонус за колядки</span>
+        <strong class="res-item-val" id="res-carols">0 / 11</strong>
+      </div>
+      <div class="res-item highlight-res">
+        <span class="res-item-label">⭐ Загальний рахунок</span>
+        <strong class="res-item-val" id="res-total">0 / 136</strong>
+      </div>
+    </div>
+
+    <p class="results-note" id="res-note">
+      Твоя новорічна листівка вже опублікована на Стіні привітань НВК «ШЕЛ»!
+    </p>
+
+    <div class="modal-footer-center">
+      <button type="button" class="btn btn-gold" id="btn-res-to-gallery">🖼️ Переглянути Стіну привітань</button>
+      <button type="button" class="btn btn-outline" id="btn-res-to-tree">🎄 Повернутися до ялинки</button>
+    </div>
+  </div>
+</div>
+
+<!-- МОДАЛЬНЕ ВІКНО ДЕТАЛЬНОГО ПЕРЕГЛЯДУ КАРТИНКИ (LIGHTBOX) -->
+<div class="modal-backdrop" id="lightbox-modal">
+  <div class="modal-box lightbox-box">
+    <div class="modal-top">
+      <span class="topic-tag" id="lb-author-tag">🎅 Автор листівки</span>
+      <button type="button" class="close-x" id="lb-close" aria-label="Закрити">✕</button>
+    </div>
+
+    <div class="lightbox-img-wrap">
+      <img id="lb-img" src="" alt="Збільшена новорічна листівка">
+    </div>
+
+    <div class="lightbox-details">
+      <p class="lightbox-wish" id="lb-wish">Текст привітання</p>
+      <div class="lightbox-bottom-row">
+        <span class="lightbox-date" id="lb-date">📅 Дата</span>
+        <button type="button" class="like-btn lightbox-like-btn" id="lb-like-btn">❤️ 0</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- СПЛИВАЮЧЕ ПОВІДОМЛЕННЯ (TOAST) -->
+<div class="toast-msg" id="toast-msg"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
